@@ -7,6 +7,12 @@ Vue 3 + Vite 前端通过 REST API 调用 Spring Boot。MySQL 保存业务数据
 - [可行性分析报告](docs/feasibility.md)
 - [需求规格说明书](docs/requirements.md)
 
+## Windows 演示一键启停
+
+在项目根目录双击 `start-demo.cmd` 启动，双击 `stop-demo.cmd` 停止。脚本依次启动现有 MySQL 数据目录、便携 Redis、Spring Boot 和手机预览，等待服务就绪后显示电脑和手机访问地址。重复启动会复用脚本已管理的进程。手机和电脑应连接同一 Wi-Fi，手机地址会按电脑当前的局域网地址生成。
+
+演示账号沿用现有数据库。数据保存在 `.run/mysql`，停止或重启会保留申领、库存和流水。日志和进程记录保存在 `.run`。脚本使用已有前端构建和后端 JAR，MySQL 安装目录可通过 `LAB_MYSQL_BIN` 指定。手机预览只监听选中的局域网地址，并限制访问来源在同一子网。
+
 ## 本地运行
 
 依赖 Java 21、Maven、Node.js、MySQL 8.0.16 及以上和 Redis。请在已有 MySQL 实例中建库，并为项目单独配置账号，允许在该库内初始化表和读写。
